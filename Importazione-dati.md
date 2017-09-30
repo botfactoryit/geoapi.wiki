@@ -24,11 +24,11 @@ La prima collezione da importare in **Tile38** contiene le associazioni tra codi
 
 - Scarica il [file IT.zip](http://download.geonames.org/export/dump/IT.zip) dal dump di GeoNames
 - Estrai il file IT.txt
-- Esegui lo script contenuto nel file `scripts/geonames.js` di questa repository per importare i dati (`node scripts/geonames.js`)
+- Esegui lo script contenuto nel file `scripts/points.js` di questa repository per importare i dati (`node scripts/points.js`)
 
-  - Ricorda di modificare nel file `geonames.js` il percorso del file, l'URL HTTP di Tile38 e il nome della collezione (`geonames` di default) per l'importazione
+  - Ricorda di modificare nel file `points.js` il percorso del file, l'URL HTTP di Tile38 e il nome della collezione (`points` di default) per l'importazione
 
-Anche in questo caso è consigliato dare un nome unico alla collezione, ad esempio `geonames201709` se i dati sono stati importati a settembre 2017.
+Anche in questo caso è consigliato dare un nome unico alla collezione, ad esempio `points201709` se i dati sono stati importati a settembre 2017.
 
 ## Tile38 confini ISTAT
 
@@ -42,8 +42,8 @@ La seconda collezione contiene le associazioni tra codici ISTAT e i poligoni che
 ogr2ogr -f GeoJSON -t_srs EPSG:4326 out.geojson Com2016_WGS84.shp
 ```
 
-- Esegui lo script contenuto nel file `scripts/istat.js` di questa repository per importare i dati dal file `out.geojson` in Tile38 (comando `node scripts/istat.js`)
+- Esegui lo script contenuto nel file `scripts/polygons.js` di questa repository per importare i dati dal file `out.geojson` in Tile38 (comando `node scripts/istat.js`)
 
-  - Ricorda di modificare nel file `istat.js` il percorso del file `out.geojson`, l'URL HTTP di Tile38 e il nome della collezione (`istat` di default) per l'importazione
+  - Ricorda di modificare nel file `polygons.js` il percorso del file `out.geojson`, l'URL HTTP di Tile38 e il nome della collezione (`polygons` di default) per l'importazione
 
-Anche in questo caso è consigliato dare un nome unico alla collezione, ad esempio `istat201709` se i dati sono stati importati a settembre 2017.
+Anche in questo caso è consigliato dare un nome unico alla collezione, ad esempio `polygons201709` se i dati sono stati importati a settembre 2017.
