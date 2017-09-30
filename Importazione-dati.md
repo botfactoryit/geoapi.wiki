@@ -8,7 +8,7 @@ Per poter avviare e utilizzare il server web di **GeoAPI**, è necessario import
 
 La fonte dei dati è la repository [comuni-json](https://github.com/matteocontrini/comuni-json), mantenuta da BotFactory.
 
-Scarica il file [**comuni.json**](https://github.com/matteocontrini/comuni-json/blob/master/comuni.json) ed esegui questo comando per importare i dati nella collezione specificata:
+Scarica il file [**comuni.json**](https://github.com/matteocontrini/comuni-json/blob/master/comuni.json) ed esegui questo comando per importare i dati nella collezione specificata (va adattato per funzionare su Windows):
 
 ```
 mongoimport --uri CONNECTION_STRING --jsonArray --collection COLLECTION "comuni.json"
@@ -29,3 +29,21 @@ La prima collezione da importare in **Tile38** contiene le associazioni tra codi
   - Ricorda di modificare nel file `geonames.js` il percorso del file, l'URL HTTP di Tile38 e il nome della collezione (`geonames` di default) per l'importazione
 
 Anche in questo caso è consigliato dare un nome unico alla collezione, ad esempio `geonames201709` se i dati sono stati importati a settembre 2017.
+
+## Tile38 confini ISTAT
+
+La seconda collezione contiene le associazioni tra codici ISTAT e i poligoni che definiscono i confini dei comuni. I dati sono forniti dall'ISTAT con [licenza CC-BY 3.0](https://www.istat.it/it/note-legali).
+
+- Scarica il [file Limiti_2016_WGS84.zip](http://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2016/Limiti_2016_WGS84.zip) ([fonte](https://www.istat.it/it/archivio/124086))
+- Estrai in particolare la cartella `Com2016_WGS84`
+- Dopo aver installato gli strumenti `gdal-bin`, esegui il comando seguente per convertire il file `Com2016_WGS84.shp` in formato GeoJSON.
+
+```
+ogr2ogr -f GeoJSON -t_srs EPSG:4326 out.geojson Com2016_WGS84.shp
+```
+
+- Esegui lo script contenuto nel file `scripts/istat.js` di questa repository per importare i dati dal file `out.geojson` in Tile38 (comando `node scripts/istat.js`)
+
+  - Ricorda di modificare nel file `istat.js` il percorso del file `out.geojson`, l'URL HTTP di Tile38 e il nome della collezione (`istat` di default) per l'importazione
+
+Anche in questo caso è consigliato dare un nome unico alla collezione, ad esempio `istat201709` se i dati sono stati importati a settembre 2017.
