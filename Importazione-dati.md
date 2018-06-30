@@ -34,12 +34,12 @@ Anche in questo caso è consigliato dare un nome unico alla collezione, ad esemp
 
 La seconda collezione contiene le associazioni tra codici ISTAT e i poligoni che definiscono i confini dei comuni. I dati sono forniti dall'ISTAT con [licenza CC-BY 3.0](https://www.istat.it/it/note-legali).
 
-- Scarica il [file Limiti_2016_WGS84.zip](http://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2016/Limiti_2016_WGS84.zip) ([fonte](https://www.istat.it/it/archivio/124086))
-- Estrai in particolare la cartella `Com2016_WGS84`
-- Dopo aver installato gli strumenti `gdal-bin`, esegui il comando seguente per convertire il file `Com2016_WGS84.shp` in formato GeoJSON.
+- Scarica il [file Limiti01012018.zip](http://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/Limiti01012018.zip) ([fonte](https://www.istat.it/it/archivio/210584))
+- Estrai in particolare la cartella `Com01012018`
+- Dopo aver installato gli strumenti `gdal-bin`, esegui il comando seguente per convertire il file `Com01012018_WGS84.shp` in formato GeoJSON.
 
 ```
-ogr2ogr -f GeoJSON -t_srs EPSG:4326 out.geojson Com2016_WGS84.shp
+ogr2ogr -f GeoJSON -t_srs EPSG:4326 out.geojson Com01012018_WGS84.shp
 ```
 
 - Esegui lo script contenuto nel file `scripts/polygons.js` di questa repository per importare i dati dal file `out.geojson` in Tile38 (comando `node scripts/istat.js`)
